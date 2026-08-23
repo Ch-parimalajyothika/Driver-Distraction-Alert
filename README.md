@@ -1,45 +1,91 @@
 # Driver Distraction Alert 🚗💡
 
-**Real-time driver monitoring system** that detects drowsiness and distraction to help prevent accidents.
+A real-time driver monitoring system that uses computer vision to detect **drowsiness and driver distraction** and provide immediate audio alerts to improve driving safety.
 
 ---
 
-## Overview
-Driver Distraction Alert continuously monitors a driver’s face to detect:
+## 📌 Overview
 
-- **Drowsiness:** Eyes closed for more than 5 seconds.
-- **Distraction:** Looking left or right for more than 10 seconds.
+**Driver Distraction Alert** continuously monitors a driver's face through a webcam and analyzes eye closure and head orientation in real time.
 
-When detected, the system plays an **audio buzzer alert** to notify the driver.
+The system detects two major conditions:
 
----
+- 😴 **Drowsiness** — Detects when the driver's eyes remain closed for more than **5 seconds**.
+- 👀 **Side Distraction** — Detects when the driver looks to the left or right for more than **10 seconds**.
 
-## Features
-- **Drowsiness Detection:** Alerts when eyes remain closed >5 seconds.
-- **Side Distraction Detection:** Alerts when looking left/right >10 seconds.
-- **Real-Time Monitoring:** Works with your webcam for live tracking.
-- **Audio Alerts:** Uses buzzer sound via Pygame for instant feedback.
-- **Lightweight & Extensible:** Built using Python, OpenCV, MediaPipe, and Pygame.
+When a dangerous condition is detected, the system triggers an **audio buzzer alert** to bring the driver's attention back to the road.
+
+> ⚠️ This project is a prototype intended for educational and research purposes and should not be used as a replacement for certified automotive safety systems.
 
 ---
 
-## How It Works
-1. Start the system – the camera tracks the driver’s face in real-time.
-2. **Eye Closure Detection:** If eyes are closed >5 seconds → buzzer plays.
-3. **Head/Side Distraction Detection:**  
-   - Right side >10 seconds → buzzer plays.  
-   - Left side >10 seconds → buzzer plays.
-4. Continuous monitoring repeats alerts until driver attention returns.
+## ✨ Features
+
+- 🎥 **Real-Time Face Monitoring**
+  - Uses a webcam for continuous driver monitoring.
+
+- 😴 **Drowsiness Detection**
+  - Detects prolonged eye closure.
+  - Triggers an alert when eyes remain closed for more than 5 seconds.
+
+- 👈 **Left Distraction Detection**
+  - Detects prolonged head movement toward the left.
+  - Alerts after more than 10 seconds.
+
+- 👉 **Right Distraction Detection**
+  - Detects prolonged head movement toward the right.
+  - Alerts after more than 10 seconds.
+
+- 🔊 **Audio Alerts**
+  - Uses Pygame to play an audible warning.
+
+- ⚡ **Real-Time Processing**
+  - Continuously analyzes the driver's state through the webcam.
+
+- 🪶 **Lightweight Architecture**
+  - Built using Python and commonly available computer-vision libraries.
 
 ---
 
-## Installation
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/DriverDistractionAlert.git
+## 🛠️ Technologies Used
 
-# Navigate to the project folder
-cd C:\Users\venka\PycharmProjects\driver
+| Technology | Purpose |
+|---|---|
+| 🐍 Python | Core programming language |
+| 👁️ OpenCV | Webcam and image processing |
+| 🤖 MediaPipe | Face and facial landmark detection |
+| 🔊 Pygame | Audio alert generation |
 
-# Install dependencies
-pip install -r requirements.txt
+---
+
+## ⚙️ How It Works
+
+```text
+             ┌──────────────────┐
+             │   Webcam Input   │
+             └────────┬─────────┘
+                      ↓
+             ┌──────────────────┐
+             │ Face Detection   │
+             │  & Landmarks     │
+             └────────┬─────────┘
+                      ↓
+             ┌──────────────────┐
+             │ Driver Analysis  │
+             └───────┬───┬──────┘
+                     │   │
+              ┌──────┘   └──────┐
+              ↓                 ↓
+       ┌─────────────┐   ┌──────────────┐
+       │ Eye Closure │   │ Head Position│
+       │ Detection   │   │  Detection   │
+       └──────┬──────┘   └──────┬───────┘
+              │                 │
+              ↓                 ↓
+       > 5 seconds?      > 10 seconds?
+              │                 │
+              └────────┬────────┘
+                       ↓
+              ┌──────────────────┐
+              │  Audio Buzzer 🔊 │
+              └──────────────────┘
